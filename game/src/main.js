@@ -3,8 +3,7 @@
 
 import { createWorld, startRun, updateWorld } from './world.js';
 import { renderWorld } from './render.js';
-import { drawTitleScreen, drawPauseScreen, drawCaughtScreen, drawEscapedScreen } from './screens.js';
-import { createInput } from './input.js';
+import { drawTitleScreen, drawPauseScreen, drawCaughtScreen, drawEscapedScreen } from './screens.js';import { createInput } from './input.js';
 import { createAudio } from './audio.js';
 import { createParticles } from './particles.js';
 import { buildShotScene, readShotRequest } from './shots.js';
@@ -20,6 +19,12 @@ const shot = readShotRequest();
 let world = shot ? buildShotScene(shot.name, shot.seed) : createWorld((Math.random() * 1e9) | 0);
 if (!shot) world.mode = 'title';
 
+// Debug/testing handle: lets a headless browser verify live game state.
+window.__gobbleRun = {
+  get world() { return world; },
+  restart() { startRun(world); particles.clear(); },
+};
+
 let lastStamp = performance.now();
 let titleIdle = 0;
 
@@ -33,6 +38,7 @@ function frame(now) {
     renderWorld(ctx, world, particles);
     if (world.mode === 'title') drawTitleScreen(ctx, world);
     if (world.mode === 'caught') drawCaughtScreen(ctx, world);
+    if (world.mode === 'escaped') drawEscapedScreen(ctx, world);
     requestAnimationFrame(frame);
     return;
   }

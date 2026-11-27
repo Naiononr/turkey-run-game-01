@@ -228,7 +228,7 @@ export function drawTurkey(ctx, world) {
   ctx.stroke();
 
   // Tail feathers: a fan of autumn plumes.
-  const fan = ducking ? 0.5 : 1;
+  const fan = ducking ? 0.72 : 1;
   const featherColors = ['#b3543f', '#d9822b', '#8c4a1f', '#e8a33c', '#7a3418'];
   featherColors.forEach((color, i) => {
     const angle = (-0.9 + i * 0.34) * fan;

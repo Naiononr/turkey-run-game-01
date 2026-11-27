@@ -3,7 +3,7 @@
 // screenshots in shots.json are real renders of this exact code.
 
 import { createWorld } from './world.js';
-import { GROUND_Y } from './config.js';
+import { GROUND_Y, ESCAPE_DISTANCE } from './config.js';
 
 function place(world, kind, x, y) {
   const dims = {
@@ -74,6 +74,17 @@ export function buildShotScene(name, seed) {
     place(world, 'knife', 1060, GROUND_Y - 118 - 66);
     world.banner = 'THE KITCHEN YARD — SO CLOSE!';
     world.bannerTime = 1.4;
+    return world;
+  }
+  if (name === 'escaped') {
+    world.mode = 'escaped';
+    world.distance = ESCAPE_DISTANCE;
+    world.score = 2840;
+    world.cornCount = 11;
+    world.lives = 2;
+    world.scrollX = 27270;
+    world.farmer.gap = 420;
+    world.turkey.runPhase = 2.6;
     return world;
   }
   // end: caught, farmer right on the turkey.
